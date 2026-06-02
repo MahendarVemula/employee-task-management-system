@@ -1,6 +1,7 @@
 using EmployeeTaskManagement.API.Data;
 using EmployeeTaskManagement.API.Interfaces;
 using EmployeeTaskManagement.API.Repositories;
+using EmployeeTaskManagement.API.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +14,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

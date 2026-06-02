@@ -31,5 +31,22 @@ namespace EmployeeTaskManagement.API.Repositories
 
             return employee;
         }
+        public async Task<bool> UpdateAsync(Employee employee)
+        {
+            _context.Employees.Update(employee);
+            return await _context.SaveChangesAsync() > 0;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var employee = await _context.Employees.FindAsync(id);
+
+            if (employee == null)
+                return false;
+
+            _context.Employees.Remove(employee);
+
+            return await _context.SaveChangesAsync() > 0;
+        }
     }
 }
