@@ -1,11 +1,13 @@
 ﻿using EmployeeTaskManagement.API.DTOs;
 using EmployeeTaskManagement.API.Interfaces;
 using EmployeeTaskManagement.API.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EmployeeTaskManagement.API.Controllers
 {
+    
     [Route("api/[controller]")]
     [ApiController]
     public class EmployeesController : ControllerBase
@@ -16,13 +18,14 @@ namespace EmployeeTaskManagement.API.Controllers
         {
             _service = service;
         }
+        [Authorize]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
             var employees = await _service.GetAllAsync();
             return Ok(employees);
         }
-
+        [Authorize]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -33,7 +36,7 @@ namespace EmployeeTaskManagement.API.Controllers
 
             return Ok(employee);
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create(EmployeeCreateDto dto)
         {
@@ -41,6 +44,7 @@ namespace EmployeeTaskManagement.API.Controllers
 
             return Ok(createdEmployee);
         }
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, EmployeeCreateDto dto)
         {
@@ -51,6 +55,7 @@ namespace EmployeeTaskManagement.API.Controllers
 
             return NoContent();
         }
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
