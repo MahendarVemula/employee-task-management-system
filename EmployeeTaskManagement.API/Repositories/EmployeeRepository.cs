@@ -1,0 +1,35 @@
+﻿using EmployeeTaskManagement.API.Data;
+using EmployeeTaskManagement.API.Interfaces;
+using EmployeeTaskManagement.API.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace EmployeeTaskManagement.API.Repositories
+{
+    public class EmployeeRepository : IEmployeeRepository
+    {
+        private readonly ApplicationDbContext _context;
+
+        public EmployeeRepository(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<List<Employee>> GetAllAsync()
+        {
+            return await _context.Employees.ToListAsync();
+        }
+
+        public async Task<Employee?> GetByIdAsync(int id)
+        {
+            return await _context.Employees.FindAsync(id);
+        }
+
+        public async Task<Employee> CreateAsync(Employee employee)
+        {
+            _context.Employees.Add(employee);
+            await _context.SaveChangesAsync();
+
+            return employee;
+        }
+    }
+}
