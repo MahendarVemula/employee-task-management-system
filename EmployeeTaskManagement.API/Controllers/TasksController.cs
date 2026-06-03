@@ -65,5 +65,12 @@ namespace EmployeeTaskManagement.API.Controllers
 
             return NoContent();
         }
+        [HttpGet("employee/{employeeId}")]
+        public async Task<IActionResult> GetByEmployeeId(int employeeId)
+        {
+            var tasks = await _service.GetByEmployeeIdAsync(employeeId);
+
+            return Ok(tasks);
+        }
     }
 }

@@ -95,5 +95,20 @@ namespace EmployeeTaskManagement.API.Services
         {
             return await _repository.DeleteAsync(id);
         }
+        public async Task<List<TaskResponseDto>> GetByEmployeeIdAsync(int employeeId)
+        {
+            var tasks = await _repository.GetByEmployeeIdAsync(employeeId);
+
+            return tasks.Select(t => new TaskResponseDto
+            {
+                Id = t.Id,
+                Title = t.Title,
+                Description = t.Description,
+                Status = t.Status,
+                Priority = t.Priority,
+                DueDate = t.DueDate,
+                EmployeeId = t.EmployeeId
+            }).ToList();
+        }
     }
 }

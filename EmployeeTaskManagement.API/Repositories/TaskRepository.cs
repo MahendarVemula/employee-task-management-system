@@ -48,5 +48,11 @@ namespace EmployeeTaskManagement.API.Repositories
 
             return await _context.SaveChangesAsync() > 0;
         }
+        public async Task<List<EmployeeTask>> GetByEmployeeIdAsync(int employeeId)
+        {
+            return await _context.EmployeeTasks
+                .Where(x => x.EmployeeId == employeeId)
+                .ToListAsync();
+        }
     }
 }

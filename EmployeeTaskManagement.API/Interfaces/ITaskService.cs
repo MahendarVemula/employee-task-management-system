@@ -9,5 +9,6 @@ namespace EmployeeTaskManagement.API.Interfaces
         Task<TaskResponseDto> CreateAsync(TaskCreateDto dto);
         Task<bool> UpdateAsync(int id, TaskCreateDto dto);
         Task<bool> DeleteAsync(int id);
+        Task<List<TaskResponseDto>> GetByEmployeeIdAsync(int employeeId);
     }
 }
